@@ -3,8 +3,41 @@
    Uses globals from index.html: S, ME, KEY, save, render, toggles, palette. */
 (() => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!ME) return;
+
+  /* One saved report per day, kept inside S so it is stored locally, backed up and synced. */
+  const times = () => Object.values(S.p).reduce((a, n) => a + n[0] + n[1], 0);
+  function snapshot() {
+    const total = times(), day = today();
+    if (!total || S.reports?.[day]?.times === total) return;
+    const t = stats(), books = {};
+    t.books.forEach((b, i) => { if (b.en || b.sw) books[EN[i]] = { done: b.done, en: b.en, sw: b.sw, of: b.total }; });
+    S.reports = { ...S.reports, [day]: { completed: t.both, percent: +(100 * t.both / t.total).toFixed(3),
+      english: t.en, swahili: t.sw, times: total, today: Object.keys(S.log[day] || {}).length,
+      goal: S.goal, streak: streak(), colours: t.col, books } };
+    save();
+  }
+
+  const card = document.createElement('div');
+  card.innerHTML = '<h2>Saved reports / Ripoti zilizohifadhiwa</h2><div class="card"><table></table><div class="row noprint"><button type="button">Download all (CSV)</button></div></div>';
+  document.getElementById('report').append(card);
+  const HEAD = ['Date', 'Completed', 'Percent', 'English', 'Swahili', 'Times typed', 'Verses that day', 'Streak'];
+  const rows = () => Object.entries(S.reports || {}).sort(([a], [b]) => (a < b ? 1 : -1))
+    .map(([d, r]) => [d, r.completed, r.percent, r.english, r.swahili, r.times, r.today, r.streak]);
+  function list() {
+    snapshot();
+    const pick = c => [c[0], c[1], c[5], c[6], c[7]];
+    card.querySelector('table').innerHTML = [pick(HEAD), ...rows().map(pick)]
+      .map((r, i) => '<tr>' + r.map(x => (i ? `<td>${Number(x) === x ? x : String(x).replace(/[^\d-]/g, '')}</td>` : `<th>${x}</th>`)).join('') + '</tr>').join('');
+  }
+  card.querySelector('button').onclick = () => download('bible-reports-' + today() + '.csv',
+    '\ufeff' + [HEAD, ...rows()].map(r => r.join(',')).join('\n'), 'text/csv');
+  document.getElementById('tRep').addEventListener('click', list);
+  snapshot();
+  setInterval(snapshot, 15000);
+
   const cfg = window.SB || {};
-  if (!cfg.url || !cfg.key || !ME) return;
+  if (!cfg.url || !cfg.key) return;
 
   const AUTH = 'bibleMust.sb.' + ME.id, SEEN = KEY + '.seen';
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -45,27 +78,31 @@
   function merge(a, b) {
     const [newer, older] = (b.at || 0) > (a.at || 0) ? [b, a] : [a, b];
     const out = { ...older, ...newer, p: {}, log: {} };
+    delete out.reports;
     for (const s of [a, b]) {
       for (const [k, n] of Object.entries(s.p || {})) {
         const m = out.p[k] || [0, 0];
         out.p[k] = [Math.max(m[0], n[0] || 0), Math.max(m[1], n[1] || 0)];
       }
       for (const [d, v] of Object.entries(s.log || {})) out.log[d] = { ...out.log[d], ...v };
+      for (const [d, r] of Object.entries(s.reports || {}))
+        if (!out.reports?.[d] || r.times > out.reports[d].times) out.reports = { ...out.reports, [d]: r };
     }
     return out;
   }
   const canon = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : 1))) : v);
   const body = s => { const { at, ...rest } = s; return canon(rest); };
+  const mine = s => { const { reports, ...rest } = s; return body(rest); };
   function stamp() {           // note when this device last changed something
-    const now = body(S), seen = get(SEEN);
+    const now = mine(S), seen = get(SEEN);
     if (seen !== now && (seen !== null || Object.keys(S.p).length)) { S.at = Date.now(); save(); }
     set(SEEN, now);
   }
 
   async function sync() {
     if (!auth || busy) return;
-    stamp();
+    stamp(); snapshot();
     if (!navigator.onLine) return say('Offline: saved on this device.');
     busy = true;
     try {
@@ -74,7 +111,7 @@
       const cloud = rows[0]?.data;
       const merged = cloud ? merge(S, cloud) : S;
       if (body(merged) !== body(S)) {          // cloud had something new → update local storage
-        Object.assign(S, merged); save(); set(SEEN, body(S));
+        Object.assign(S, merged); save(); set(SEEN, mine(S));
         document.getElementById('goal').value = S.goal;
         document.getElementById('mode').value = S.mode;
         document.getElementById('reps').value = S.reps;
