@@ -22,14 +22,17 @@ button{cursor:pointer}button.on{background:var(--ink);color:var(--bg)}
 .lang{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-bottom:6px;gap:8px}
 .wrap{position:relative}
 .verse{font:1.35rem/1.8 Georgia,serif;overflow-wrap:break-word;white-space:pre-wrap}
-.wrap textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;padding:0;font-size:16px;cursor:text}
+.wrap{cursor:text;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.wrap textarea{position:absolute;left:0;top:0;width:2px;height:1.6em;min-height:0;opacity:0;resize:none;overflow:hidden;border:0;padding:0;font-size:16px;pointer-events:none}
 .card:focus-within{outline:2px solid var(--c3)}
 .verse span{color:var(--ghost)}
 .verse span.prev{opacity:.42}
 .verse span.ok{opacity:1}
-.verse span.bad{color:var(--card);background:var(--ink);border-radius:2px}
-.verse span.cur{border-bottom:3px solid var(--ink)}
-.hide .verse span:not(.ok):not(.bad){color:transparent;border-bottom-color:var(--ink)}
+.verse span{border-bottom:3px solid transparent;scroll-margin:80px 0 110px}
+.verse span.bad{color:#d61f26!important;opacity:1;border-bottom-color:#d61f26;-webkit-text-stroke:0!important}
+.verse span.cur{border-bottom-color:var(--gold,#a97f2c);opacity:1}
+.hide .verse span:not(.ok):not(.bad){color:transparent}
+.hide .verse span.cur{border-bottom-color:var(--ink)}
 .l1{color:var(--c1)!important}.l2{color:var(--c2)!important}.l3{color:var(--c3)!important}.l4{color:var(--c4)!important}.l5{color:var(--c5)!important}.l6{color:var(--c6)!important}.l7{color:var(--c7)!important}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-right:4px}
 #strip{display:flex;flex-wrap:wrap;gap:4px}
@@ -205,10 +208,8 @@ function need(text){const out=[];for(let i=0;i<text.length;i++){let ch=text[i];
  if(!S.punct&&!/[\p{L}\p{N}]/u.test(ch))continue;
  out.push({ch:fold(ch),at:i})}
  while(out.length&&out[out.length-1].ch===' ')out.pop();return out}
-function typedKeys(v){let o='';for(let ch of v.normalize('NFC')){
- if(isSpace(ch)){if(o&&!o.endsWith(' '))o+=' ';continue}
- if(!S.punct&&!/[\p{L}\p{N}]/u.test(ch))continue;
- o+=fold(ch)}return o}
+/* one typed character -> key, or '' when it does not count */
+function keyOf(ch){if(isSpace(ch))return ' ';if(!S.punct&&!/[\p{L}\p{N}]/u.test(ch))return '';return fold(ch)}
 
 /* ---- book text is loaded one book at a time (keeps memory low) ---- */
 const loaded={};
@@ -216,25 +217,63 @@ function loadBook(b){return loaded[b]||(loaded[b]=fetch('books/'+b+'.json').then
 
 /* ---- typing screen ---- */
 let boxes=[],got=[0,0],moving=false,timer=0;
+/* box.slots[j] is what was typed for req[j]; box.pos is the letter being typed.
+   Each letter keeps its own place, so any mistake can be retyped without touching the rest. */
+const PAD='.....';
+const right=(box,j)=>box.slots[j]===box.req[j].ch;
+const frontier=box=>{let n=box.slots.length;while(n&&!box.slots[n-1])n--;return n};
+function resetSink(box){box.ta.value=box.last=PAD;try{box.ta.setSelectionRange(PAD.length,PAD.length)}catch(e){}}
+function clearBox(box){box.slots=box.req.map(()=>'');box.pos=0;resetSink(box)}
+function put(box,c){
+ const {req,slots}=box,n=req.length;let j=box.pos;
+ if(c===' '){
+  if(j>=n||!j||(req[j-1].ch===' '&&slots[j-1]))return; /* stray or double space */
+  if(req[j].ch!==' '){while(j<n&&req[j].ch!==' ')j++;if(j>=n)return} /* skip to the next word */
+ }else{
+  if(j>=n)return;
+  if(req[j].ch===' '){if(req[j+1]?.ch!==c)return;slots[j]=' ';j++} /* space forgotten */
+ }
+ const fixing=!!slots[j]&&!right(box,j)||j<frontier(box)&&!slots[j];
+ slots[j]=c;box.pos=j+1;
+ /* after a fix, jump on to the next thing that still needs typing */
+ if(fixing&&c===req[j].ch&&box.pos<n&&right(box,box.pos)){
+  let i=box.pos;while(i<n&&right(box,i))i++;
+  if(i>=n){i=0;while(i<n-1&&right(box,i))i++}
+  box.pos=i}
+}
+function erase(box){if(box.pos>0){box.pos--;box.slots[box.pos]=''}}
+function point(box,x,y){
+ let best=0,bd=Infinity;
+ [...box.el.children].forEach((e,i)=>{for(const r of e.getClientRects()){
+  const d=Math.max(r.top-y,0,y-r.bottom)*1000+Math.max(r.left-x,0,x-r.right);if(d<bd){bd=d;best=i}}});
+ const {req,slots}=box;let j=req.findIndex(r=>r.at>=best);if(j<0)j=req.length-1;
+ const end=frontier(box);
+ if(j>=end)j=end; /* untyped area: carry on where you stopped */
+ else if(right(box,j)){ /* tapped near a mistake: aim at the mistake in that word */
+  let a=j,z=j;while(a>0&&req[a-1].ch!==' ')a--;while(z<end-1&&req[z+1].ch!==' ')z++;
+  let pick=-1;for(let i=a;i<=z;i++)if(!right(box,i)&&(pick<0||Math.abs(i-j)<Math.abs(pick-j)))pick=i;
+  if(pick>=0)j=pick}
+ box.pos=j;
+}
 function paint(box){
- const {text,req,el,ta,li}=box,k=key(...S.pos),n=cnt(k)[li],doneNow=got[li]>=Number(S.reps);
- const writing=Math.min(doneNow?n:n+1,7)||1, under=Math.min(n,7);
- const t=typedKeys(ta.value);
- const cls=new Array(text.length).fill(null);
- let last=0;
- for(let j=0;j<Math.min(t.length,req.length);j++){const at=req[j].at,ok=t[j]===req[j].ch;
-  for(let i=last;i<at;i++)if(cls[i]===null)cls[i]='ok l'+writing;
-  cls[at]=ok?'ok l'+writing:'bad';last=at+1}
- if(req.length&&t===req.map(r=>r.ch).join(''))cls.fill('ok l'+writing);
+ const {req,el,li,slots}=box,k=key(...S.pos),n=cnt(k)[li],doneNow=got[li]>=Number(S.reps);
+ const writing=Math.min(doneNow?n:n+1,7)||1,under=Math.min(n,7),end=frontier(box),focused=document.activeElement===box.ta;
+ const rest=under?'prev l'+under:'',ok='ok l'+writing;
+ const cls=new Array(box.text.length);let last=0;
+ req.forEach((r,j)=>{
+  for(let i=last;i<r.at;i++)cls[i]=j<end||(end===req.length&&j===end)?ok:rest;
+  cls[r.at]=j>=end?rest:right(box,j)?ok:j===box.pos&&!slots[j]?rest:'bad';last=r.at+1});
+ for(let i=last;i<cls.length;i++)cls[i]=req.length&&req.every((r,j)=>right(box,j))?ok:rest;
  if(doneNow)cls.fill('ok l'+under);
- const at=t.length<req.length?req[t.length].at:-1;
- el.textContent='';
- for(let i=0;i<text.length;i++){const s=document.createElement('span');s.textContent=text[i];
-  s.className=cls[i]||(under?'prev l'+under:'');if(i===at&&!doneNow&&document.activeElement===ta)s.classList.add('cur');el.appendChild(s)}
+ else if(focused&&box.pos<req.length)cls[req[box.pos].at]+=' cur';
+ const spans=el.children;
+ for(let i=0;i<spans.length;i++)if(spans[i].className!==cls[i])spans[i].className=cls[i];
+ if(focused){const c=spans[req[Math.min(box.pos,req.length-1)]?.at];if(c){box.ta.style.top=c.offsetTop+'px';box.ta.style.left=c.offsetLeft+'px'}}
  box.head.textContent=doneNow?'Done ✓':'Writing in '+COL[writing-1];
  box.head.className='l'+(doneNow?(under||1):writing);
  box.total.textContent=' · typed '+n+' time'+(n===1?'':'s');
 }
+const follow=box=>box.el.children[box.req[Math.min(box.pos,box.req.length-1)]?.at]?.scrollIntoView({block:'nearest'});
 function render(focus){
  clearTimeout(timer);moving=false;
  if(!loaded[S.pos[0]]?.done){const want=S.pos[0];boxes=[];$('boxes').textContent='';$('msg').textContent='Loading… / Inapakia…';
@@ -250,27 +289,37 @@ function render(focus){
   const box={li,text:row[li+1],req:need(row[li+1]),el:card.querySelector('.verse'),ta:card.querySelector('textarea'),head:card.querySelector('strong'),total:card.querySelector('.lang span span')};
   card.querySelector('b').textContent=li?'Kiswahili':'English';
   box.ta.setAttribute('aria-label','Type: '+box.text);
+  for(let i=0;i<box.text.length;i++){const sp=document.createElement('span');sp.textContent=box.text[i];box.el.appendChild(sp)}
+  clearBox(box);
   box.ta.addEventListener('input',()=>onInput(box));
+  box.ta.addEventListener('compositionend',()=>{if(box.ta.value.length<2||box.ta.value.length>200)resetSink(box)});
+  box.ta.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();box.pos=Math.max(0,Math.min(frontier(box),box.pos+d));paint(box)});
+  card.querySelector('.wrap').addEventListener('click',e=>{if(moving||got[box.li]>=Number(S.reps))return;point(box,e.clientX,e.clientY);resetSink(box);box.ta.focus({preventScroll:true});paint(box)});
   box.ta.addEventListener('focus',()=>paint(box));box.ta.addEventListener('blur',()=>paint(box));
   for(const ev of ['paste','drop'])box.ta.addEventListener(ev,e=>{e.preventDefault();$('msg').textContent='Pasting is off. Type it yourself.'});
   $('boxes').appendChild(card);boxes.push(box);paint(box);
  }
- $('msg').textContent='Tap the shadow verse and type over it.';
+ $('msg').textContent='Tap the verse and type. Tap any red letter to retype it.';
  strip();task();
  if(focus&&boxes[0])boxes[0].ta.focus({preventScroll:true});
 }
 function onInput(box){
- const k=key(...S.pos),row=cur();
- if(moving||got[box.li]>=Number(S.reps)){box.ta.value='';return}
- const t=typedKeys(box.ta.value),target=box.req.map(r=>r.ch).join('');
- if(t!==target){paint(box);return}
+ const k=key(...S.pos),row=cur(),v=box.ta.value,old=box.last;box.last=v;
+ if(moving||got[box.li]>=Number(S.reps)){resetSink(box);return}
+ /* only the change matters: what the keyboard removed and what it added */
+ let a=0;while(a<v.length&&a<old.length&&v[a]===old[a])a++;
+ let z=0;while(z<v.length-a&&z<old.length-a&&v[v.length-1-z]===old[old.length-1-z])z++;
+ for(let i=a;i<old.length-z;i++)erase(box);
+ for(const ch of v.slice(a,v.length-z).normalize('NFC')){const c=keyOf(ch);if(c)put(box,c)}
+ if(v.length<2||v.length>200)resetSink(box);
+ if(!box.req.length||!box.req.every((r,j)=>right(box,j))){paint(box);follow(box);return}
  const before=level(k,row),n=cnt(k).slice();n[box.li]++;S.p[k]=n;got[box.li]++;
  if(level(k,row)>before){(S.log[today()]=S.log[today()]||{})[k]=1;const d=Object.keys(S.log[today()]).length;toast(d===S.goal?'🎉 Daily task done! Hongera!':'✓ Verse completed')}
  save();strip();task();
  const card=box.el.closest('.card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
  $('msg').textContent=`${box.li?'Kiswahili':'English'}: ${COL[Math.min(n[box.li],7)-1]} reached.`;
- if(got[box.li]<Number(S.reps)){paint(box);moving=true;timer=setTimeout(()=>{moving=false;box.ta.value='';paint(box)},450);return}
- paint(box);box.ta.value='';
+ if(got[box.li]<Number(S.reps)){paint(box);moving=true;timer=setTimeout(()=>{moving=false;clearBox(box);paint(box)},450);return}
+ paint(box);resetSink(box);
  const other=boxes.find(x=>got[x.li]<Number(S.reps));
  if(other){other.ta.focus();return}
  moving=true;timer=setTimeout(()=>step(1,true),700);

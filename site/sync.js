@@ -117,7 +117,7 @@
         document.getElementById('reps').value = S.reps;
         document.getElementById('name').value = S.name || '';
         toggles(); palette();
-        if (![...document.querySelectorAll('#boxes textarea')].some(x => x.value)) render();
+        if (!boxes.some(x => x.slots.some(Boolean))) render();
       }
       if (!cloud || canon(cloud) !== canon(S)) {
         await api('/rest/v1/progress?on_conflict=user_id', { method: 'POST',
