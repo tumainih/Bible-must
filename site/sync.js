@@ -44,14 +44,14 @@
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let auth = get(AUTH), busy = false;
 
-  const bar = document.createElement('div');
-  bar.className = 'card noprint';
-  bar.innerHTML = `<b>☁ Sync / Hifadhi mtandaoni</b>
+  const bar = document.createElement('details');
+  bar.className = 'noprint';
+  bar.innerHTML = `<summary>☁ Sync / Hifadhi mtandaoni</summary>
     <form><input type="text" inputmode="email" autocomplete="email" placeholder="Email / Barua pepe" aria-label="Email">
     <input type="password" autocomplete="current-password" placeholder="Sync password (6+)" aria-label="Sync password">
     <div class="row"><button class="primary" value="in">Sign in</button><button value="up">Create sync account</button></div></form>
     <div class="row"><span class="mute"></span><button type="button" class="link">Stop syncing</button></div>`;
-  document.getElementById('app').prepend(bar);
+  document.getElementById('app').append(bar);
   const form = bar.querySelector('form'), [email, pass] = form.querySelectorAll('input'),
     status = bar.querySelector('span'), off = bar.querySelector('.link');
   const say = m => { status.textContent = m; };
