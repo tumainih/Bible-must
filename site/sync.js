@@ -19,7 +19,7 @@
   }
 
   const card = document.createElement('div');
-  card.innerHTML = '<h2>Saved reports / Ripoti zilizohifadhiwa</h2><div class="card"><table></table><div class="row noprint"><button type="button">Download all (CSV)</button></div></div>';
+  card.innerHTML = '<h2 data-sw="Ripoti zilizohifadhiwa">Saved reports</h2><div class="card"><table></table><div class="row noprint"><button type="button" data-sw="Pakua zote (CSV)">Download all (CSV)</button></div></div>';
   document.getElementById('report').append(card);
   const HEAD = ['Date', 'Completed', 'Percent', 'English', 'Swahili', 'Times typed', 'Verses that day', 'Streak'];
   const rows = () => Object.entries(S.reports || {}).sort(([a], [b]) => (a < b ? 1 : -1))
@@ -27,7 +27,8 @@
   function list() {
     snapshot();
     const pick = c => [c[0], c[1], c[5], c[6], c[7]];
-    card.querySelector('table').innerHTML = [pick(HEAD), ...rows().map(pick)]
+    const head = L(pick(HEAD), ['Tarehe', 'Zilizokamilika', 'Mara', 'Mistari ya siku', 'Mfululizo']);
+    card.querySelector('table').innerHTML = [head, ...rows().map(pick)]
       .map((r, i) => '<tr>' + r.map(x => (i ? `<td>${Number(x) === x ? x : String(x).replace(/[^\d-]/g, '')}</td>` : `<th>${x}</th>`)).join('') + '</tr>').join('');
   }
   card.querySelector('button').onclick = () => download('bible-reports-' + today() + '.csv',
@@ -35,6 +36,7 @@
   document.getElementById('tRep').addEventListener('click', list);
   snapshot();
   setInterval(snapshot, 15000);
+  applyLang();
 
   const cfg = window.SB || {};
   if (!cfg.url || !cfg.key) return;
@@ -46,15 +48,17 @@
 
   const bar = document.createElement('details');
   bar.className = 'noprint';
-  bar.innerHTML = `<summary>☁ Sync / Hifadhi mtandaoni</summary>
-    <form><input type="text" inputmode="email" autocomplete="email" placeholder="Email / Barua pepe" aria-label="Email">
+  bar.innerHTML = `<summary>☁ <span data-sw="Hifadhi mtandaoni">Sync to another phone</span></summary>
+    <form><input type="text" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email">
     <input type="password" autocomplete="current-password" placeholder="Sync password (6+)" aria-label="Sync password">
-    <div class="row"><button class="primary" value="in">Sign in</button><button value="up">Create sync account</button></div></form>
-    <div class="row"><span class="mute"></span><button type="button" class="link">Stop syncing</button></div>`;
+    <div class="row"><button class="primary" value="in" data-sw="Ingia">Sign in</button><button value="up" data-sw="Fungua akaunti">Create sync account</button></div></form>
+    <div class="row"><span class="mute"></span><button type="button" class="link" data-sw="Acha kusawazisha">Stop syncing</button></div>`;
   document.getElementById('app').append(bar);
   const form = bar.querySelector('form'), [email, pass] = form.querySelectorAll('input'),
     status = bar.querySelector('span'), off = bar.querySelector('.link');
   const say = m => { status.textContent = m; };
+  window.syncLang = () => { email.placeholder = L('Email', 'Barua pepe'); pass.placeholder = L('Password (6+)', 'Nywila (6+)'); };
+  applyLang();
   const show = () => { form.hidden = !!auth; off.hidden = !auth; };
 
   async function api(path, opts = {}, token) {
@@ -103,7 +107,7 @@
   async function sync() {
     if (!auth || busy) return;
     stamp(); snapshot();
-    if (!navigator.onLine) return say('Offline: saved on this device.');
+    if (!navigator.onLine) return say(L('Offline: saved on this device.', 'Huna mtandao: imehifadhiwa kwenye kifaa.'));
     busy = true;
     try {
       const t = await token();
@@ -124,10 +128,10 @@
           headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify({ data: S, updated_at: new Date().toISOString() }) }, t);
       }
-      say(`Synced ✓ ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${auth.email || ''}`);
+      say(`${L('Synced', 'Imesawazishwa')} ✓ ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · ${auth.email || ''}`);
     } catch (e) {
-      if (e.status === 401 || /refresh token/i.test(e.message)) { auth = null; localStorage.removeItem(AUTH); show(); say('Please sign in again.'); }
-      else say('Not synced yet (saved on this device): ' + e.message);
+      if (e.status === 401 || /refresh token/i.test(e.message)) { auth = null; localStorage.removeItem(AUTH); show(); say(L('Please sign in again.', 'Tafadhali ingia tena.')); }
+      else say(L('Not synced yet (saved on this device): ', 'Bado haijasawazishwa (imehifadhiwa kwenye kifaa): ') + e.message);
     } finally { busy = false; }
   }
 
@@ -138,15 +142,15 @@
     try {
       const j = await api(up ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password',
         { method: 'POST', body: JSON.stringify({ email: email.value.trim(), password: pass.value }) });
-      if (!j.access_token) return say('Check your email, confirm, then press Sign in.');
+      if (!j.access_token) return say(L('Check your email, confirm, then press Sign in.', 'Angalia barua pepe, thibitisha, kisha bonyeza Ingia.'));
       keep(j); pass.value = ''; show(); await sync();
     } catch (x) { say(x.message); }
   };
-  off.onclick = () => { auth = null; localStorage.removeItem(AUTH); show(); say('Sync off. Progress stays on this device.'); };
+  off.onclick = () => { auth = null; localStorage.removeItem(AUTH); show(); say(L('Sync off. Progress stays on this device.', 'Usawazishaji umezimwa. Maendeleo yanabaki kwenye kifaa.')); };
 
   show();
   addEventListener('online', sync);
-  addEventListener('offline', () => say('Offline: saved on this device.'));
+  addEventListener('offline', () => say(L('Offline: saved on this device.', 'Huna mtandao: imehifadhiwa kwenye kifaa.')));
   document.addEventListener('visibilitychange', sync);
   setInterval(sync, 15000);
   sync();

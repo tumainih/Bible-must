@@ -132,8 +132,48 @@ body[data-pal=bold] .l6{-webkit-text-stroke:0.046em currentColor}
 body[data-pal=bold] .l7{-webkit-text-stroke:0.06em currentColor}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.tabs,.hero,.noprint{display:none!important}.card{box-shadow:none;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+button>.ic{margin-right:6px}
+.hero{position:relative;background:radial-gradient(520px 200px at 85% -40px,#3b57b8,transparent),var(--deep)}
+body:has(#app:not([hidden])) .hero{flex-wrap:wrap;border-radius:0 0 22px 22px}
+.lang-switch{display:flex;align-items:center;justify-content:center;gap:2px;margin:14px auto 0;width:max-content;padding:3px 4px 3px 10px;border-radius:99px;background:#ffffff1a}
+.lang-switch .ic{margin-right:4px;color:var(--leaf)}
+.lang-switch button{min-height:34px;padding:4px 11px;border:0;border-radius:99px;background:none;color:#fff;font-size:.82rem}
+.lang-switch button.on{background:var(--leaf);color:#131f52}
+body:has(#app:not([hidden])) .lang-switch{margin:0 0 0 auto}
+.userbar{margin:10px 2px 0}
+.iconbtn{width:40px;min-height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.iconbtn>.ic{margin:0}
+.tabs{gap:4px;border:0;background:var(--rule);padding:4px;border-radius:14px}
+.tabs button{border:0;border-radius:11px;min-height:40px}
+.tabs button.on{background:var(--card);box-shadow:0 2px 8px #0b123a1f}
+.today{display:flex;align-items:center;gap:12px;padding:4px 2px}
+.ring{--p:0;width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--bg) 58%,transparent 60%),conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+.ring b{font:600 1.1rem var(--serif)}
+.grow{flex:1;font-size:.92rem;color:var(--mute)}
+.today button{width:auto;margin:0;border-radius:99px;padding:8px 18px}
+.pick{margin:10px 0 4px;flex-wrap:nowrap}.pick select{min-width:0;border-radius:99px}
+details{border:0}summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:.9rem}
+summary::-webkit-details-marker{display:none}
+.goal input{width:76px}
+#ref{text-align:center;margin:12px 0 0;color:var(--lapis)}
+#boxes .card{border-radius:20px;border:2px solid transparent;box-shadow:0 14px 34px -20px #0b123a80}
+#boxes .card:focus-within{border-color:var(--gold);outline:0;box-shadow:0 0 0 5px #d9b45533,0 14px 34px -20px #0b123a80}
+#msg{text-align:center}
+.actions{position:sticky;bottom:8px;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 12px 32px #0b123a40}
+.actions button,.actions #prev,.actions #next{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:52px;padding:4px 0;border:0;border-radius:16px;background:none;color:var(--ink);font-size:.72rem}
+.actions button>.ic{margin:0;width:22px;height:22px}
+.actions #left,.actions #right{background:var(--rule)}
+.actions #next{background:var(--deep);color:#fff}
+.hero .lang-switch .ic,body:has(#app:not([hidden])) .hero .lang-switch .ic{width:18px;height:18px;margin:0 4px 0 0}
+body:has(#app:not([hidden])) .hero{flex-wrap:nowrap;padding:12px 14px;gap:8px}
+body:has(#app:not([hidden])) .hero svg:not(.ic){width:38px}
+body:has(#app:not([hidden])) .hero h1{white-space:nowrap;font-size:1.15rem}
+.lang-switch button{padding:4px 9px}
+@media(max-width:359px){body:has(#app:not([hidden])) .hero>svg{display:none}}
 </style></head><body><main>
-<header class="hero"><svg viewBox="36 42 48 26" aria-hidden="true"><path d="M60 52 Q50 45 38 49 V62 Q50 58 60 65 Q70 58 82 62 V49 Q70 45 60 52Z M60 52 V65" fill="#fdf6e3" stroke="#a97f2c" stroke-width="1.5"/></svg><h1>Bible Must</h1><p>Read it, write it, keep it · Soma, andika, shika</p></header>
+<header class="hero"><svg viewBox="36 42 48 26" aria-hidden="true"><path d="M60 52 Q50 45 38 49 V62 Q50 58 60 65 Q70 58 82 62 V49 Q70 45 60 52Z M60 52 V65" fill="#fdf6e3" stroke="#a97f2c" stroke-width="1.5"/></svg><h1>Bible Must</h1><p data-sw="Soma, andika, shika">Read it, write it, keep it</p><div class="lang-switch" role="group" aria-label="Language / Lugha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><button type="button" data-lang="en">EN</button><button type="button" data-lang="sw">SW</button><button type="button" data-lang="both" aria-label="English + Kiswahili">EN+SW</button></div></header>
 <section id="auth" class="card" hidden>
  <h2 id="authTitle" style="display:block"></h2>
  <form id="form" autocomplete="off">
@@ -144,40 +184,39 @@ body[data-pal=bold] .l7{-webkit-text-stroke:0.06em currentColor}
  </form>
  <p class="err" id="err" role="alert"></p>
  <button class="link" id="switch" type="button"></button>
- <p><small>Your account and progress stay on this device. Sign in to Sync to carry progress to another phone. A forgotten PIN cannot be recovered.</small></p>
+ <p><small data-sw="Akaunti na maendeleo yako yanabaki kwenye kifaa hiki. Ingia kwenye Usawazishaji kuyahamishia simu nyingine. PIN iliyosahaulika haiwezi kurejeshwa.">Your account and progress stay on this device. Sign in to Sync to carry progress to another phone. A forgotten PIN cannot be recovered.</small></p>
 </section>
 <div id="app" hidden>
-<div class="userbar"><span><span class="avatar" id="avatar"></span><b id="user"></b></span><button id="out">Log out</button></div>
-<nav class="tabs"><button id="tRead" class="on">✍ Type</button><button id="tRep">★ My report</button></nav>
-<p id="warn" class="card" hidden>This browser is not saving your progress. Open the file in Chrome, Edge or Firefox, or use Report → Back up before closing.</p>
+<div class="userbar"><span><span class="avatar" id="avatar"></span><b id="user"></b></span><button id="out" class="iconbtn" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l5 4-5 4M19 12H9"/></svg></button></div>
+<nav class="tabs"><button id="tRead" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4"/></svg><span data-sw="Andika">Type</span></button><button id="tRep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg><span data-sw="Ripoti yangu">My report</span></button></nav>
+<p id="warn" class="card" data-sw="Kivinjari hiki hakihifadhi maendeleo yako. Tumia Chrome, Edge au Firefox, au hifadhi nakala kwenye Ripoti kabla ya kufunga." hidden>This browser is not saving your progress. Open the file in Chrome, Edge or Firefox, or use Report → Back up before closing.</p>
 
 <section id="read">
- <div class="card today"><div class="row"><span id="task"></span>
-  <label>Goal <input id="goal" type="number" min="1" max="500" aria-label="Daily task, verses"></label></div><div class="bar"><i id="taskbar"></i></div>
-  <button id="resume" class="primary">Continue to my next verse</button></div>
+ <div class="today"><div class="ring" id="ring"><b id="count">0</b></div><div class="grow"><span id="task"></span></div>
+  <button id="resume" class="primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l11 7-11 7z"/></svg><span data-sw="Endelea">Continue</span></button></div>
  <div class="row pick"><select id="book" aria-label="Book"></select><select id="chap" aria-label="Chapter"></select></div>
- <details><summary>⚙ Practice settings</summary><div class="row">
-  <select id="mode" aria-label="Language"><option value="both">English + Swahili</option><option value="en">English only</option><option value="sw">Swahili only</option></select>
+ <details><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg><span data-sw="Mipangilio">Settings</span></summary><div class="row">
+  <label class="goal"><span data-sw="Mistari kwa siku">Verses a day</span> <input id="goal" type="number" min="1" max="500"></label>
+  <select id="mode" aria-label="Language" hidden><option value="both">both</option><option value="en">en</option><option value="sw">sw</option></select>
   <select id="reps" aria-label="Repeats"></select>
-  <button id="hide">Spell from memory: off</button>
+  <button id="hide"></button>
   <button id="punct"></button>
-  <select id="pal" aria-label="Colour theme"><option value="bold">Colours: Bold intensity</option><option value="rainbow">Colours: Rainbow (ROYGBIV)</option></select>
+  <select id="pal" aria-label="Colour theme"><option value="bold" data-sw="Rangi: Ukolezi">Colours: Bold intensity</option><option value="rainbow" data-sw="Rangi: Upinde wa mvua">Colours: Rainbow (ROYGBIV)</option></select>
  </div><div class="legend" id="legend"></div></details>
  <h2 id="ref"></h2>
  <div id="boxes"></div>
  <p id="msg" class="mute" aria-live="polite"></p>
- <button id="redo" class="link">Clear typing</button>
- <div class="row actions"><button id="prev">Previous</button><button id="left" class="cursor" aria-label="Move cursor left">‹</button><button id="right" class="cursor" aria-label="Move cursor right">›</button><button id="next">Next verse</button></div>
- <h2>Verses in this chapter</h2><div id="strip"></div>
+ <div class="actions"><button id="prev" aria-label="Previous verse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg><span data-sw="Nyuma">Back</span></button><button id="left" aria-label="Move cursor left"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-sw="Kishale">Cursor</span></button><button id="redo" aria-label="Clear typing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span data-sw="Futa">Clear</span></button><button id="right" aria-label="Move cursor right"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span data-sw="Kishale">Cursor</span></button><button id="next" aria-label="Next verse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM18 6v12"/></svg><span data-sw="Mbele">Next</span></button></div>
+ <h2 data-sw="Mistari ya sura hii">Verses in this chapter</h2><div id="strip"></div>
 </section>
 
 <section id="report" hidden>
  <div class="card who"><h2 id="hello"></h2><input id="name" type="text" maxlength="40" placeholder="Your name / Jina lako" aria-label="Your name" class="noprint"><p id="story"></p></div>
  <div class="tiles" id="tiles"></div>
- <h2>Your colours</h2><div class="card" id="bycol"></div>
- <h2>Your last 5 weeks</h2><div class="card"><div class="heat" id="days"></div><small>Dark gold: daily task met. Light gold: some verses.</small></div>
- <h2>Your 66 books</h2><div id="books" class="bk"></div>
- <div class="row noprint" style="margin-top:14px"><button id="print">Print / save PDF</button><button id="csv">Download report (CSV)</button><button id="backup">Back up progress</button><button id="restore">Restore backup</button><input id="file" type="file" accept=".json" hidden></div>
+ <h2 data-sw="Rangi zako">Your colours</h2><div class="card" id="bycol"></div>
+ <h2 data-sw="Wiki 5 zilizopita">Your last 5 weeks</h2><div class="card"><div class="heat" id="days"></div><small data-sw="Dhahabu iliyokolea: lengo la siku limetimia. Hafifu: mistari kadhaa.">Dark gold: daily task met. Light gold: some verses.</small></div>
+ <h2 data-sw="Vitabu vyako 66">Your 66 books</h2><div id="books" class="bk"></div>
+ <div class="row noprint" style="margin-top:14px"><button id="print" data-sw="Chapisha / hifadhi PDF">Print / save PDF</button><button id="csv" data-sw="Pakua ripoti (CSV)">Download report (CSV)</button><button id="backup" data-sw="Hifadhi nakala">Back up progress</button><button id="restore" data-sw="Rejesha nakala">Restore backup</button><input id="file" type="file" accept=".json" hidden></div>
 </section>
 </div>
 <div id="toast" role="status"></div>
@@ -189,16 +228,21 @@ body[data-pal=bold] .l7{-webkit-text-stroke:0.06em currentColor}
 const B=JSON.parse(document.getElementById('data').textContent);
 const EN="Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation".split('|');
 const SW="Mwanzo|Kutoka|Walawi|Hesabu|Kumbukumbu la Torati|Yoshua|Waamuzi|Ruthu|1 Samweli|2 Samweli|1 Wafalme|2 Wafalme|1 Nyakati|2 Nyakati|Ezra|Nehemia|Esta|Ayubu|Zaburi|Mithali|Mhubiri|Wimbo Ulio Bora|Isaya|Yeremia|Maombolezo|Ezekieli|Danieli|Hosea|Yoeli|Amosi|Obadia|Yona|Mika|Nahumu|Habakuki|Sefania|Hagai|Zekaria|Malaki|Mathayo|Marko|Luka|Yohana|Matendo|Warumi|1 Wakorintho|2 Wakorintho|Wagalatia|Waefeso|Wafilipi|Wakolosai|1 Wathesalonike|2 Wathesalonike|1 Timotheo|2 Timotheo|Tito|Filemoni|Waebrania|Yakobo|1 Petro|2 Petro|1 Yohana|2 Yohana|3 Yohana|Yuda|Ufunuo".split('|');
-const PAL={bold:'Light Soft Medium Firm Bold Heavy Boldest',rainbow:'Violet Indigo Blue Green Yellow Orange Red'};
-let COL=PAL.bold.split(' ');
+const PAL={bold:['Light Soft Medium Firm Bold Heavy Boldest','Hafifu Laini Wastani Thabiti Nene Nzito Kuu'],rainbow:['Violet Indigo Blue Green Yellow Orange Red','Urujuani Nili Bluu Kijani Njano Machungwa Nyekundu']};
+let COL=PAL.bold[0].split(' ');
 const $=id=>document.getElementById(id);
 const UK='bibleMust.users',SK='bibleMust.session';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+/* interface language follows the verse language: Swahili only when SW is chosen */
+const L=(en,sw)=>S.mode==='sw'?sw:en;
+const bookName=i=>L(EN[i],SW[i]);
+const LK='bibleMust.lang';
 let users=read(UK,[]),ME=users.find(u=>u.id===read(SK,null))||null;
 const KEY=ME?'bibleMust.v1.'+ME.id:'bibleMust.guest';
 let S={p:{},log:{},pos:[0,0,0],goal:10,mode:'both',reps:1,hide:false,punct:false};
 let canSave=true;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));localStorage.setItem(KEY+'.t','1')}catch(e){canSave=false}
+if(read(LK,null))S.mode=read(LK,null);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false;$('warn').hidden=false}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const key=(b,c,v)=>b+'.'+(c+1)+'.'+B[b][c][v][0];
@@ -267,19 +311,20 @@ function paint(box){
  const spans=el.children;
  for(let i=0;i<spans.length;i++)if(spans[i].className!==cls[i])spans[i].className=cls[i];
  if(focused){const c=spans[req[Math.min(box.pos,req.length-1)]?.at];if(c){box.ta.style.top=c.offsetTop+'px';box.ta.style.left=c.offsetLeft+'px'}}
- box.head.textContent=doneNow?'Done ✓':'Writing in '+COL[writing-1];
+ box.head.textContent=doneNow?L('Done ✓','Imekamilika ✓'):L('Writing in ','Unaandika: ')+COL[writing-1];
  box.head.className='l'+(doneNow?(under||1):writing);
- box.total.textContent='typed '+n+' time'+(n===1?'':'s');
+ box.total.textContent=L('typed '+n+' time'+(n===1?'':'s'),'mara '+n);
 }
 const follow=box=>box.el.children[box.req[Math.min(box.pos,box.req.length-1)]?.at]?.scrollIntoView({block:'nearest'});
 function render(focus){
  clearTimeout(timer);moving=false;
- if(!loaded[S.pos[0]]?.done){const want=S.pos[0];boxes=[];$('boxes').textContent='';$('msg').textContent='Loading… / Inapakia…';
-  loadBook(want).then(()=>{if(S.pos[0]===want)render(focus)},()=>{$('msg').textContent='Could not load this book. Check your connection, then reload.'});return}
+ if(!loaded[S.pos[0]]?.done){const want=S.pos[0];boxes=[];$('boxes').textContent='';$('msg').textContent=L('Loading…','Inapakia…');
+  loadBook(want).then(()=>{if(S.pos[0]===want)render(focus)},()=>{$('msg').textContent=L('Could not load this book. Check your connection, then reload.','Imeshindikana kupakia kitabu. Angalia mtandao, kisha fungua upya.')});return}
  const [b,c,v]=S.pos,row=cur(),k=key(b,c,v);got=[0,0];
  $('book').value=b;
- $('chap').innerHTML=B[b].map((_,i)=>`<option value="${i}">Chapter ${i+1}</option>`).join('');$('chap').value=c;
- $('ref').textContent=`${EN[b]} / ${SW[b]} ${c+1}:${row[0]}`;
+ $('chap').innerHTML=B[b].map((_,i)=>`<option value="${i}">${L('Chapter','Sura')} ${i+1}</option>`).join('');$('chap').value=c;
+ $('ref').textContent=`${bookName(b)} ${c+1}:${row[0]}`;
+ $('book').querySelectorAll('option').forEach((o,i)=>o.textContent=bookName(i));
  $('boxes').textContent='';boxes=[];
  for(const li of langs(row)){
   const card=document.createElement('div');card.className='card';
@@ -294,10 +339,10 @@ function render(focus){
   box.ta.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();move(box,d)});
   card.querySelector('.wrap').addEventListener('click',e=>{if(moving||got[box.li]>=Number(S.reps))return;point(box,e.clientX,e.clientY);resetSink(box);box.ta.focus({preventScroll:true});paint(box)});
   box.ta.addEventListener('focus',()=>{lastBox=box;paint(box)});box.ta.addEventListener('blur',()=>paint(box));
-  for(const ev of ['paste','drop'])box.ta.addEventListener(ev,e=>{e.preventDefault();$('msg').textContent='Pasting is off. Type it yourself.'});
+  for(const ev of ['paste','drop'])box.ta.addEventListener(ev,e=>{e.preventDefault();$('msg').textContent=L('Pasting is off. Type it yourself.','Kubandika kumezimwa. Andika mwenyewe.')});
   $('boxes').appendChild(card);boxes.push(box);paint(box);
  }
- $('msg').textContent='Tap the verse and type. Tap any letter to put the cursor there.';
+ $('msg').textContent=L('Tap the verse and type.','Gusa mstari kisha uandike.');
  strip();task();
  if(focus&&boxes[0])boxes[0].ta.focus({preventScroll:true});
 }
@@ -312,10 +357,10 @@ function onInput(box){
  if(v.length<2||v.length>200)resetSink(box);
  if(!box.req.length||!box.req.every((r,j)=>right(box,j))){paint(box);follow(box);return}
  const before=level(k,row),n=cnt(k).slice();n[box.li]++;S.p[k]=n;got[box.li]++;
- if(level(k,row)>before){(S.log[today()]=S.log[today()]||{})[k]=1;const d=Object.keys(S.log[today()]).length;toast(d===S.goal?'🎉 Daily task done! Hongera!':'✓ Verse completed')}
+ if(level(k,row)>before){(S.log[today()]=S.log[today()]||{})[k]=1;const d=Object.keys(S.log[today()]).length;toast(d===S.goal?L('🎉 Daily task done!','🎉 Lengo la leo limetimia! Hongera!'):L('✓ Verse completed','✓ Mstari umekamilika'))}
  save();strip();task();
  const card=box.el.closest('.card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
- $('msg').textContent=`${box.li?'Kiswahili':'English'}: ${COL[Math.min(n[box.li],7)-1]} reached.`;
+ $('msg').textContent=`${box.li?'Kiswahili':'English'}: ${COL[Math.min(n[box.li],7)-1]} ✓`;
  if(got[box.li]<Number(S.reps)){paint(box);moving=true;timer=setTimeout(()=>{moving=false;clearBox(box);paint(box)},450);return}
  paint(box);resetSink(box);
  const other=boxes.find(x=>got[x.li]<Number(S.reps));
@@ -331,12 +376,13 @@ function step(d,focus){
 function strip(){
  const [b,c,v]=S.pos;$('strip').textContent='';
  B[b][c].forEach((row,i)=>{const l=Math.min(level(key(b,c,i),row),7),e=document.createElement('button');
-  e.textContent=row[0];e.className=(l?'l'+l:'')+(i===v?' here':'');e.title=l?COL[l-1]:'Not yet typed';
+  e.textContent=row[0];e.className=(l?'l'+l:'')+(i===v?' here':'');e.title=l?COL[l-1]:L('Not yet typed','Bado');
   if(l)e.style.borderColor='currentColor';e.onclick=()=>{S.pos=[b,c,i];save();render(true)};$('strip').appendChild(e)});
 }
 function task(){const n=Object.keys(S.log[today()]||{}).length,g=S.goal;
- $('task').textContent=n>=g?`Today's task done ✓ (${n} verses)`:`Today's task: ${n} of ${g} verses`;
- $('taskbar').style.width=Math.min(100,100*n/g)+'%'}
+ $('count').textContent=n;
+ $('task').textContent=n>=g?L("Today's goal is done ✓",'Lengo la leo limetimia ✓'):L(`of ${g} verses today`,`kati ya mistari ${g} leo`);
+ $('ring').style.setProperty('--p',Math.min(100,100*n/g))}
 function findNext(){ /* first verse not yet completed, from the current one onward */
  let [b,c,v]=S.pos;for(let i=0;i<31200;i++){if(level(key(b,c,v),B[b][c][v])<1)break;
   v++;if(v>=B[b][c].length){v=0;c++;if(c>=B[b].length){c=0;b=(b+1)%66}}}
@@ -353,39 +399,50 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const ago=i=>{const d=new Date();d.setDate(d.getDate()-i);return d};
 const onDay=i=>Object.keys(S.log[iso(ago(i))]||{}).length;
 function streak(){let i=onDay(0)?0:1,n=0;while(onDay(i)){n++;i++}return n}
-function hello(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('hello').textContent=S.name?`${g}, ${S.name}`:g}
+function hello(){const h=new Date().getHours(),g=h<12?L('Good morning','Habari za asubuhi'):h<17?L('Good afternoon','Habari za mchana'):L('Good evening','Habari za jioni');$('hello').textContent=S.name?`${g}, ${S.name}`:g}
 function report(){
  const t=stats(),num=x=>x.toLocaleString(),st=streak();
  let rounds=0;for(const n of Object.values(S.p))rounds+=n[0]+n[1];
  let recent=0;for(let i=0;i<14;i++)recent+=onDay(i);
- const [b,c,v]=S.pos,here=`${EN[b]} ${c+1}:${B[b][c][v][0]}`;
+ const [b,c,v]=S.pos,here=`${bookName(b)} ${c+1}:${B[b][c][v][0]}`;
  hello();
- let story=t.both?`You have completed ${num(t.both)} verse${t.both>1?'s':''} in both languages. You are now at ${here}.`:`Your journey starts at ${here}. Type a verse in both languages to complete it.`;
+ let story=t.both?L(`You have completed ${num(t.both)} verse${t.both>1?'s':''} in both languages. You are now at ${here}.`,`Umekamilisha mistari ${num(t.both)} kwa lugha zote mbili. Sasa uko ${here}.`):L(`Your journey starts at ${here}. Type a verse in both languages to complete it.`,`Safari yako inaanzia ${here}. Andika mstari kwa lugha zote mbili kuukamilisha.`);
  let active=0;for(let i=0;i<14;i++)if(onDay(i))active++;
- const own=active>=7,pace=own?recent/14:S.goal,days=Math.ceil((t.total-t.both)/pace),span=days<730?`${num(days)} days`:`${(days/365).toFixed(1)} years`;
- if(t.both<t.total)story+=own?` At your pace over the last 14 days, about ${span} remain.`:` Meeting your daily task of ${S.goal} verses, you would finish the Bible in about ${span}.`;
+ const own=active>=7,pace=own?recent/14:S.goal,days=Math.ceil((t.total-t.both)/pace),span=days<730?L(`${num(days)} days`,`siku ${num(days)}`):L(`${(days/365).toFixed(1)} years`,`miaka ${(days/365).toFixed(1)}`);
+ if(t.both<t.total)story+=own?L(` At your pace over the last 14 days, about ${span} remain.`,` Kwa kasi ya siku 14 zilizopita, imebaki takriban ${span}.`):L(` Meeting your daily task of ${S.goal} verses, you would finish the Bible in about ${span}.`,` Ukitimiza mistari ${S.goal} kila siku, utamaliza Biblia kwa takriban ${span}.`);
  $('story').textContent=story;
- $('tiles').innerHTML=[['Verses completed',num(t.both),(100*t.both/t.total).toFixed(2)+'% of the Bible'],['Day streak 🔥',st,onDay(0)?'today counted':'type today to keep it'],['Times typed',num(rounds),'every repeat counts'],['English',num(t.en),'verses'],['Kiswahili',num(t.sw),'mistari']].map(([l,n,s])=>`<div class="card">${l}<b>${n}</b><small>${s}</small></div>`).join('');
+ $('tiles').innerHTML=[[L('Verses completed','Mistari iliyokamilika'),num(t.both),(100*t.both/t.total).toFixed(2)+L('% of the Bible','% ya Biblia')],[L('Day streak 🔥','Siku mfululizo 🔥'),st,onDay(0)?L('today counted','leo imehesabiwa'):L('type today to keep it','andika leo kuendeleza')],[L('Times typed','Mara ulizoandika'),num(rounds),L('every repeat counts','kila rudio linahesabiwa')],['English',num(t.en),L('verses','mistari')],['Kiswahili',num(t.sw),L('verses','mistari')]].map(([l,n,s])=>`<div class="card">${l}<b>${n}</b><small>${s}</small></div>`).join('');
  const max=Math.max(1,...t.col);
  $('bycol').innerHTML=t.col.map((n,i)=>`<div class="track l${i+1}"><span>${COL[i]} ${i+1}${i==6?'+':''}×</span><div class="bar"><i style="width:${100*n/max}%"></i></div><b>${n}</b></div>`).join('');
- let cells='';for(let i=34;i>=0;i--){const n=onDay(i),d=ago(i);cells+=`<span class="${n>=S.goal?'met':n?'some':''}" title="${iso(d)}: ${n} verses">${d.getDate()}</span>`}
+ let cells='';for(let i=34;i>=0;i--){const n=onDay(i),d=ago(i);cells+=`<span class="${n>=S.goal?'met':n?'some':''}" title="${iso(d)}: ${n}">${d.getDate()}</span>`}
  $('days').innerHTML=cells;
  $('books').textContent='';
  t.books.forEach((r,i)=>{const e=document.createElement('button'),p=100*r.done/r.total;e.style.setProperty('--w',(r.done?Math.max(p,4):0)+'%');
-  e.innerHTML=`<b>${EN[i]}</b><br><small>${r.done}/${r.total}${r.done===r.total?' ✓':''}</small>`;e.onclick=()=>{S.pos=[i,0,0];save();tab(false);render()};$('books').appendChild(e)});
+  e.innerHTML=`<b>${bookName(i)}</b><br><small>${r.done}/${r.total}${r.done===r.total?' ✓':''}</small>`;e.onclick=()=>{S.pos=[i,0,0];save();tab(false);render()};$('books').appendChild(e)});
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function tab(r){$('read').hidden=r;$('report').hidden=!r;$('tRep').className=r?'on':'';$('tRead').className=r?'':'on';if(r)report()}
 
 /* ---- controls ---- */
 $('book').innerHTML=EN.map((n,i)=>`<option value="${i}">${n} / ${SW[i]}</option>`).join('');
-$('reps').innerHTML=[1,2,3,4,5,6,7].map(n=>`<option value="${n}">Type each verse ${n}×</option>`).join('');
-function palette(){if(!PAL[S.pal])S.pal='bold';COL=PAL[S.pal].split(' ');document.body.dataset.pal=S.pal;$('pal').value=S.pal;$('legend').innerHTML=COL.map((n,i)=>`<span class="l${i+1}"><i></i>${n}</span>`).join('');}
+function palette(){if(!PAL[S.pal])S.pal='bold';COL=PAL[S.pal][L(0,1)].split(' ');document.body.dataset.pal=S.pal;$('pal').value=S.pal;$('legend').innerHTML=COL.map((n,i)=>`<span class="l${i+1}"><i></i>${n}</span>`).join('');}
 $('pal').onchange=e=>{S.pal=e.target.value;save();palette();render()};
-function toggles(){$('hide').textContent='Spell from memory: '+(S.hide?'on':'off');$('punct').textContent='Type punctuation: '+(S.punct?'on':'off');$('read').classList.toggle('hide',S.hide)}
+function toggles(){
+ $('hide').textContent=L('Spell from memory: ','Andika kwa kumbukumbu: ')+(S.hide?L('on','ndiyo'):L('off','hapana'));
+ $('punct').textContent=L('Type punctuation: ','Andika alama: ')+(S.punct?L('on','ndiyo'):L('off','hapana'));
+ $('read').classList.toggle('hide',S.hide);applyLang()}
+function applyLang(){
+ document.documentElement.lang=L('en','sw');
+ document.querySelectorAll('[data-sw]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=L(e.dataset.en,e.dataset.sw)});
+ document.querySelectorAll('[data-lang]').forEach(e=>{e.classList.toggle('on',e.dataset.lang===S.mode);e.setAttribute('aria-pressed',e.dataset.lang===S.mode)});
+ $('reps').innerHTML=[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${L(`Type each verse ${n}×`,`Andika kila mstari mara ${n}`)}</option>`).join('');$('reps').value=S.reps;
+ $('uname').placeholder=$('name').placeholder=L('Your name','Jina lako');$('pin').placeholder=L('PIN (at least 4 digits)','PIN (tarakimu 4 au zaidi)');
+ window.syncLang?.()}
+function setLang(m){S.mode=m;$('mode').value=m;try{localStorage.setItem(LK,JSON.stringify(m))}catch(e){}save();toggles();palette();
+ if(ME||!canSave){render();if(!$('report').hidden)report()}else authView()}
+document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=()=>setLang(e.dataset.lang));
 $('book').onchange=e=>{S.pos=[+e.target.value,0,0];save();render()};
 $('chap').onchange=e=>{S.pos=[S.pos[0],+e.target.value,0];save();render()};
-$('mode').onchange=e=>{S.mode=e.target.value;save();render()};
 $('reps').onchange=e=>{S.reps=+e.target.value;save();render(true)};
 $('goal').onchange=e=>{S.goal=Math.max(1,parseInt(e.target.value)||10);e.target.value=S.goal;save();task()};
 $('hide').onclick=()=>{S.hide=!S.hide;save();toggles()};
@@ -402,23 +459,23 @@ $('csv').onclick=()=>{const rows=[['Book','Kitabu','Chapter','Verse','Times Engl
 $('backup').onclick=()=>download('bible-backup-'+today()+'.json',JSON.stringify(S),'application/json');
 $('restore').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.p||!d.log)throw 0;
- if(!confirm('Replace current progress with this backup?'))return;Object.assign(S,d);save();$('goal').value=S.goal;$('mode').value=S.mode;$('reps').value=S.reps;$('name').value=S.name||'';toggles();palette();render();report()}catch(x){alert('That is not a Bible Must backup file.')}e.target.value=''};
+ if(!confirm(L('Replace current progress with this backup?','Badilisha maendeleo ya sasa kwa nakala hii?')))return;Object.assign(S,d);save();$('goal').value=S.goal;$('mode').value=S.mode;$('reps').value=S.reps;$('name').value=S.name||'';toggles();palette();render();report()}catch(x){alert(L('That is not a Bible Must backup file.','Hili si faili la nakala ya Bible Must.'))}e.target.value=''};
 async function digest(salt,pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let creating=!users.length;
-function authView(){$('authTitle').textContent=creating?'Create your account':'Welcome back · Karibu tena';$('who').hidden=creating;$('uname').hidden=!creating;
- $('go').textContent=creating?'Start reading · Anza':'Log in · Ingia';$('switch').textContent=creating?'I already have an account':'Create a new account';$('switch').hidden=!users.length;$('err').textContent='';
+function authView(){$('authTitle').textContent=creating?L('Create your account','Fungua akaunti yako'):L('Welcome back','Karibu tena');$('who').hidden=creating;$('uname').hidden=!creating;
+ $('go').textContent=creating?L('Start reading','Anza kusoma'):L('Log in','Ingia');$('switch').textContent=creating?L('I already have an account','Tayari nina akaunti'):L('Create a new account','Fungua akaunti mpya');$('switch').hidden=!users.length;$('err').textContent='';
  $('who').textContent='';users.forEach(u=>$('who').add(new Option(u.name,u.id)))}
 $('switch').onclick=()=>{creating=!creating;$('pin').value='';authView()};
 $('form').onsubmit=async e=>{e.preventDefault();const pin=$('pin').value,fail=m=>$('err').textContent=m;
  try{let u;
-  if(creating){const name=$('uname').value.trim();if(!name)return fail('Type your name.');if(!/^\d{4,}$/.test(pin))return fail('PIN needs at least 4 digits.');
-   if(users.some(x=>x.name.toLowerCase()===name.toLowerCase()))return fail('That name already has an account here.');
+  if(creating){const name=$('uname').value.trim();if(!name)return fail(L('Type your name.','Andika jina lako.'));if(!/^\d{4,}$/.test(pin))return fail(L('PIN needs at least 4 digits.','PIN inahitaji tarakimu 4 au zaidi.'));
+   if(users.some(x=>x.name.toLowerCase()===name.toLowerCase()))return fail(L('That name already has an account here.','Jina hilo tayari lina akaunti hapa.'));
    const salt=String(Date.now())+Math.random();u={id:Date.now().toString(36),name,salt,hash:await digest(salt,pin)};
    const old=localStorage.getItem('bibleMust.v1');if(!users.length&&old)localStorage.setItem('bibleMust.v1.'+u.id,old);
    users.push(u);localStorage.setItem(UK,JSON.stringify(users))}
-  else{u=users.find(x=>x.id===$('who').value);if(!u||await digest(u.salt,pin)!==u.hash)return fail('Wrong PIN. Try again.')}
+  else{u=users.find(x=>x.id===$('who').value);if(!u||await digest(u.salt,pin)!==u.hash)return fail(L('Wrong PIN. Try again.','PIN si sahihi. Jaribu tena.'))}
   localStorage.setItem(SK,JSON.stringify(u.id));location.reload()}
- catch(x){fail('This browser cannot save accounts. Open the site in Chrome or Safari, outside private mode.')}};
+ catch(x){fail(L('This browser cannot save accounts. Open the site in Chrome or Safari, outside private mode.','Kivinjari hiki hakiwezi kuhifadhi akaunti. Tumia Chrome au Safari, si hali ya faragha.'))}};
 $('out').onclick=()=>{localStorage.removeItem(SK);location.reload()};
 if(ME){$('app').hidden=false;$('user').textContent=ME.name;$('avatar').textContent=ME.name[0].toUpperCase();if(!S.name)S.name=ME.name}
 else{$('auth').hidden=false;authView()}
