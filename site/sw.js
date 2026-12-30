@@ -1,5 +1,5 @@
 // Network first, cached copy when offline. Same-origin GET only (never Supabase).
-const C = 'bible-must-v4', FILES = ['./', 'index.html', 'config.js', 'sync.js',
+const C = 'bible-must-v5', FILES = ['./', 'index.html', 'config.js', 'sync.js',
   'fonts/literata-latin-400-normal.woff2', 'fonts/literata-latin-600-normal.woff2', 'fonts/literata-latin-400-italic.woff2',
   'fonts/literata-latin-ext-400-normal.woff2', 'fonts/literata-latin-ext-600-normal.woff2',
   ...Array.from({ length: 66 }, (_, i) => `books/${i}.json`)];
